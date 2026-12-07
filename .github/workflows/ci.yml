@@ -166,7 +166,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Checkov
-        uses: bridgecrewio/checkov-action@b17b606d6ec72bb8ba5721ad5b7e340b80a9fc39 # v12.3142.0
+        uses: bridgecrewio/checkov-action@6af769058023f4615614ef5304e7c909e8937bda # v12.3148.0
         with:
           directory: .
           framework: terraform,dockerfile,github_actions,secrets
@@ -179,7 +179,7 @@ jobs:
       - name: Upload only unsuppressed findings (justified inline skips stay in the code)
         if: always() && hashFiles('checkov.sarif') != ''
         run: scripts/sarif_unsuppressed.sh checkov.sarif checkov-unsuppressed.sarif
-      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         if: always() && hashFiles('checkov-unsuppressed.sarif') != ''
         with:
           sarif_file: checkov-unsuppressed.sarif
